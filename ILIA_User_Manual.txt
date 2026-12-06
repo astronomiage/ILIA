@@ -1,0 +1,175 @@
+# ILIA — Complete User Manual (Ver. 1.0)
+**Interface for Lightcurve Interactive Analysis**  
+*Developed by Teimuraz Kvernadze — Georgian National Astrophysical Observatory, Abastumani, Georgia*
+
+---
+
+## Table of Contents
+1. [Introduction & Multi-Panel Layout](#1-introduction--multi-panel-layout)
+2. [Interactive Canvas Commands (Mouse & Keyboard)](#2-interactive-canvas-commands-mouse--keyboard)
+3. [Tab 1: File — Loading, Multi-Sector Joining & Saving](#3-tab-1-file--loading-multi-sector-joining--saving)
+4. [Tab 2: Proc. — Preprocessing, Detrending & Lomb–Scargle Analysis](#4-tab-2-proc--preprocessing-detrending--lombscargle-analysis)
+5. [Tab 3: Phase Curve — Transit/Eclipse Folding & Signal Separation](#5-tab-3-phase-curve--transiteclipse-folding--signal-separation)
+6. [ILIA - TPF Processing Window (Target Pixel Files)](#6-ilia---tpf-processing-window-target-pixel-files)
+7. [Step-by-Step Analysis Workflows](#7-step-by-step-analysis-workflows)
+8. [CSV File Format & Troubleshooting](#8-csv-file-format--troubleshooting)
+
+---
+
+## 1. Introduction & Multi-Panel Layout
+
+**ILIA** (*Interface for Lightcurve Interactive Analysis*) is a desktop scientific GUI for processing TESS photometric time series, cleaning outliers, detrending stellar pulsations, running Lomb–Scargle frequency analyses, and separating eclipsing binary / planetary transit signals from stellar pulsations.
+
+### The 7-Panel Graphics Grid
+The right-hand graphics canvas is arranged into a **4 × 2 grid** of synchronized subplots:
+1. **Top Full-Width Panel (`ax_main_lc`):** **Main Light Curve** — Displays the active time series (`Time [d]` vs. `Original Norm. Flux`), overlaid with vertical and horizontal selection boundary lines.
+2. **Row 2, Left (`ax_rb_lc`):** **Red–Blue Interval Light Curve** — Displays the data subset selected for **frequency analysis and spline/linear detrending**, along with fitted red model curves.
+3. **Row 2, Right (`ax_go_lc`):** **Gold–Orange Interval Light Curve** — Displays the data subset selected for **transit/eclipse analysis and phase folding**.
+4. **Row 3, Left (`ax_ls_per`):** **Lomb–Scargle Periodogram** — Displays the frequency spectrum (`0` to `50 d⁻¹`), detected peaks (red dots), and the 50% false-alarm confidence threshold (dashed red line).
+5. **Row 3, Right (`ax_ro_res`):** **Gold–Orange Pulsation-Subtracted Light Curve (`LC - Puls.`)** — Displays the Gold–Orange region after subtracting the selected Lomb–Scargle pulsation frequencies.
+6. **Row 4, Left (`ax_rb_res`):** **Red–Blue Residuals (`O - C`)** — Displays the residuals of the Red–Blue interval after subtracting the fitted pulsation model.
+7. **Row 4, Right (`ax_pc`):** **Phase Curve** — Displays the folded light curve (`0.0` to `2.0` in phase) with a smoothing spline overlay.
+
+---
+
+## 2. Interactive Canvas Commands (Mouse & Keyboard)
+
+> **Important Focus Tip:** Keyboard shortcuts apply to the graphics canvas. After typing into any text box (`Sectors:`, `Spline Lambda:`, `Transit Period:`, etc.), press **Enter** to commit the value—ILIA will automatically return keyboard focus to the canvas. If a shortcut does not respond, click once on the plot area. Standard Matplotlib `z`/`p` zoom/pan hotkeys are disabled so they never conflict with ILIA commands.
+
+### 2.1 Selecting Regions on the Main Light Curve (`ax_main_lc`)
+ILIA uses **two independent 2D selection boxes** on the Main Light Curve so you can analyze one clean interval for pulsations while folding a larger or separate interval for transits/eclipses:
+
+| Mouse Action | Visual Indicator | Purpose |
+| :--- | :--- | :--- |
+| **Left-Click + Drag** (Normal Drag) | Semi-transparent **Red box**; updates **Red** (`x0`) and **Green** (`x1`) vertical lines plus **Blue** (`y0`) and **Cyan** (`y1`) horizontal lines. | Defines the **Red–Blue interval** (both Time and Flux bounds) used for **LS Periodogram**, **Normalize**, **Spline/Linear Detrending**, and point cropping/deletion. |
+| **`Ctrl` + Left-Click + Drag** | Semi-transparent **Blue box**; updates **Gold** (`x2`) and **Orange** (`x3`) vertical lines. | Defines the **Gold–Orange time interval** used for **Phase Curve folding**, **Transit/Eclipse analysis**, and **Rescale** matching. |
+
+### 2.2 Keyboard Shortcuts on the Main Light Curve
+After drawing a selection box on the Main Light Curve, press any of the following keys:
+
+| Key / Shortcut | Action Performed | Details |
+| :--- | :--- | :--- |
+| **`Enter`** | **Activate Selected Regions** | Switches to the **Proc.** tab, extracts the **Red–Blue** (`pmt, pmf`) and **Gold–Orange** (`zmt, zmf`) slices, plots them in Row 2, and updates **Selected LC Statistics** (`Total Nobs`, `Red block Nobs`, `Blue block Nobs`). |
+| **`Delete`** | **Crop / Keep Inside Box** | **Keeps only** data points inside the active 2D box (`t_min ≤ t ≤ t_max` and `f_min ≤ f ≤ f_max`) and removes everything outside it. |
+| **`Ctrl + Delete`** | **Delete Points Inside Box** | **Removes** outlier points strictly inside the active 2D box (`t_min < t < t_max` and `f_min < f < f_max`) while keeping the rest of the light curve. |
+| **`Shift + Delete`** | **Delete Time Slice** | **Removes all points** across all flux values within the selected time span (`t_min < t < t_max`). |
+| **`Shift + S`** (`S`) | **Spline Detrending (Interactive)** | Fits a smoothing spline (`Spline Lambda`) to the Red–Blue interval, draws it in red, and opens a confirmation dialog with **Yes**, **No**, and **Test** buttons. |
+| **`Shift + L`** (`L`) | **Linear Detrending (Interactive)** | Fits a straight line ($a \cdot t + b$) to the Red–Blue interval, draws it in red, and opens the **Yes / No / Test** confirmation dialog. |
+| **`f`** | **Inspect Local Minimum** | Computes and prints the local minimum flux and timestamp inside the active box to the console. |
+| **`Escape`** | **Clear Selection** | Hides selection boxes and resets all Red/Green/Gold/Orange/Blue/Cyan boundary lines to the full dataset min/max. |
+
+#### The `Yes / No / Test` Detrending Dialog (`Shift + S` / `Shift + L`)
+When you trigger spline or linear detrending, ILIA displays the fitted red curve on `ax_rb_lc` and asks whether to apply it:
+* **`Test`:** Opens a separate preview figure showing the data + spline fit (top) and the detrended residuals (bottom) without modifying your dataset yet.
+* **`Yes`:** Subtracts the trend (`mf = mf - model + 1.0`) across the Red–Blue slice and updates the Main Light Curve.
+* **`No`:** Discards the model curve and leaves the light curve unchanged.
+
+### 2.3 Interactive Frequency Selection on the LS Periodogram (`ax_ls_per`)
+Once you run **LS Periodogram**, you can build a multi-frequency pulsation model by clicking directly on peaks in the periodogram plot (ILIA snaps to the nearest peak via a KD-Tree):
+
+| Mouse Action on `ax_ls_per` | Action Performed |
+| :--- | :--- |
+| **Left-Click** | **Select Single Frequency:** Clears previous selections, fits a single sinusoid at the clicked peak, plots the red fit over `ax_rb_lc`, updates `O - C` residuals (`ax_rb_res`), subtracts the pulsation from the Gold–Orange slice (`ax_ro_res`), and displays `Freq.`, `Per.`, and `Amp.` in **Frequency Statistics**. |
+| **`Shift` + Left-Click** | **Add Harmonic / Additional Frequency:** Appends the clicked peak to your active frequency list (`self.sf`), adds its zero-mean sinusoidal model to the cumulative pulsation fit, updates residuals and `LC - Puls.`, and appends a row to **Frequency Statistics**. |
+| **`Ctrl` + Left-Click** | **Reset Frequency Model:** Clears all selected frequencies (`self.sf`), resets the pulsation model to a flat baseline (`1.0`), clears **Frequency Statistics**, and restores the unsubtracted Gold–Orange flux in `ax_ro_res`. |
+
+---
+
+## 3. Tab 1: File — Loading, Multi-Sector Joining & Saving
+
+### Parameters
+* **`Sectors:`** Displays sector numbers parsed from loaded file headers (or type your own and press **Enter** to update plot labels).
+* **`Star TESS TIC:`** Displays the TIC ID parsed from loaded files (or type a TIC ID and press **Enter**).
+
+### File Commands
+* **`Open TIC LC (.csv)`:** Opens a multi-select file dialog (`*.csv`, `*.fits`, `*.txt`).
+  * **Multi-Sector Automatic Equalization:** If you select **2 or more sector files** at once, ILIA sorts them chronologically, normalizes each sector by its upper-75% out-of-eclipse median, and scales each sector's variability span ($P_{95} - P_{2}$) to match the first sector—preserving both eclipse depths and pulsation amplitudes seamlessly across sectors.
+* **`Reload TIC LC`:** Re-reads the active `.csv` file from disk, discarding all unsaved edits or point deletions.
+* **`Redraw Main LC`:** Replots the original loaded light curve (`self.time`, `self.flux`) and resets boundary markers.
+* **`Save LC (.csv)`:** Writes the processed light curve (`t`, `f`, `f_err`) with `# TESS TIC ID=` and `# Sectors=` comment headers. If multiple sectors were joined, ILIA automatically opens **Save As** (`TIC_<id>_s<sectors>.csv`) so you do not overwrite a single-sector file.
+* **`Download TESS TPF`:** Launches the **ILIA - TPF Processing** window and automatically passes the current **Star TESS TIC** ID into the search box.
+
+---
+
+## 4. Tab 2: Proc. — Preprocessing, Detrending & Lomb–Scargle Analysis
+
+### Parameters (Press `Enter` after editing any field)
+* **`Average Magn.` (Default: `0.00`):**
+  * When `0.00`, all plots display **Normalized Flux**.
+  * When set to a non-zero stellar magnitude (e.g., `10.45`), ILIA converts normalized flux $f$ into **magnitudes** via $m = m_{	ext{avg}} - 2.5 \log_{10}(f)$ and automatically inverts the Y-axes.
+* **`Spline Lambda` (Default: `10`):** Smoothing stiffness parameter ($\lambda$) used when pressing **`Shift + S`**. Smaller values follow rapid variations; larger values preserve broad eclipses.
+* **`Scaling Factor` (Default: `1.0`):** Reference scaling input parameter.
+
+### Preprocessing LC Selected
+* **`Rescale`:** Equalizes flux levels between two selected regions. Draw a **Normal (Red) box** over your reference baseline segment and a **`Ctrl` (Blue) box** over the segment to adjust, then click **Rescale**—ILIA multiplies the `Ctrl` region by $	ext{median}(f_{	ext{Red}}) / 	ext{median}(f_{	ext{Ctrl}})$.
+* **`Normalize`:** Divides the flux inside the active **Normal (Red) box** by its median flux (`mf[x0:x1] / median`) and redraws the Main Light Curve.
+* **`LS Periodogram`:** Runs a Lomb–Scargle periodogram (`0.01` to `50.0 d⁻¹`, 50,000 frequency grid points, $\chi^2$ method) on the **Red–Blue** interval (`pmt, pmf`), plots the power spectrum in `ax_ls_per`, marks peaks above the false-alarm level (`0.5`), and enables interactive peak clicking.
+
+### Statistics
+* **Upper Box (`lvGenStats`):** Displays `Total Nobs`, `Red block Nobs`, `Blue block Nobs`, `Residual Mean`, and `Residual RMS`.
+* **Lower Box (`lvFreqStats`):** Lists every frequency clicked in the periodogram along with its **Frequency ($	ext{d}^{-1}$)**, **Period ($	ext{d}$)**, and **Amplitude**.
+
+---
+
+## 5. Tab 3: Phase Curve — Transit/Eclipse Folding & Signal Separation
+
+> **Prerequisite:** Before clicking **Build Phase Curve**, make sure you have selected your target interval with **`Ctrl` + Drag** (Gold–Orange) and pressed **`Enter`** so `zmt` and `prf` are populated. (If you have not subtracted any pulsations, click a peak and press `Ctrl + Click` on `ax_ls_per` to initialize `prf` cleanly.)
+
+### Transit Analysis
+* **`Build Phase Curve`:** Runs **Transit Least Squares (TLS)** (`grazing` template, period range `0.2 d` to `0.95 × baseline`) on the pulsation-cleaned Gold–Orange curve (`zmt, prf`), automatically tests period multiples (`0.5×, 1×, 2×, 3×`) to resolve eclipsing binary aliasing, locates the primary and secondary minima, folds the curve from phase `0.0` to `2.0`, fits a spline, and populates **Transit Statistics**.
+* **`Double Period` / `Half Period`:** Multiplies or divides the current period by $2$ and immediately refolds the phase curve and recalculates the secondary eclipse phase.
+* **`Transit Period:` & `Epoch:` + `Rebuild`:** Type a custom period (days) or reference epoch $T_0$ (BTJD), press **`Enter`** in each box to register the value, and click **`Rebuild`** to refold.
+
+### Transit Statistics Table
+Displays the derived **Transit Period** ($P \pm \sigma_P$), **Primary Epoch** ($T_0$), and **Primary Duration** ($T_{14}$).
+
+### View Plots (Full-Screen Diagnostic Pop-Ups)
+Each button opens a maximized interactive Matplotlib window with its own zoom/pan/save toolbar:
+* **`View Phase Curve`:** Opens a 3-panel figure showing the full folded phase curve (`0.0–2.0`) on top, a zoomed view of the **Primary Eclipse** (`0.9–1.1`) on the bottom-left, and a zoomed view of the **Secondary Eclipse** (`phase_sec ± 0.1`) on the bottom-right.
+* **`View Transit+Puls LC`:** Opens the full Gold–Orange time series (`zmt, zmf`) containing both eclipses/transits and stellar pulsations.
+* **`View Pure Transit LC`:** Opens the pulsation-subtracted Gold–Orange light curve (`zmt, prf`) showing isolated eclipses/transits.
+* **`View Pure Puls LC`:** Unfolds the phase-folded binary spline model back into the time domain and subtracts it from the light curve (`f_clean - binary_model`), displaying **pure stellar pulsations** with an inset table of all selected Lomb–Scargle frequencies and periods.
+
+---
+
+## 6. ILIA - TPF Processing Window (Target Pixel Files)
+
+1. **Search or Open:** Enter a **TIC ID** and click **Search TESSCut** -> select a sector -> click **Download Cutout** (or click **Open FITS** for a local `_tp.fits` file).
+2. **Inspect Pixels:** Toggle **Median Image** or scrub **Frame Slider**, adjust **Size** (`5x5` to `Full`) and **Contrast** (`Log`, `Linear`, `Sqrt`, `Asinh`, `ZScale (99%)`), toggle **Gaia Overlay**, and examine the **Mini Light-Curve Matrix** (top-right) for background eclipsing binaries.
+3. **Aperture & Export:** Choose **Threshold Mask**, **Center 1-Px**, **Clear Mask**, or click individual pixels -> click **Plot Pixel LC** -> click **Save CSV** or **Send to Main** to transfer the light curve directly into the Main Window.
+
+---
+
+## 7. Step-by-Step Analysis Workflows
+
+### Complete Hybrid Pulsating + Eclipsing Binary Workflow
+1. **Load Data:** Click **Open TIC LC (.csv)** (select one or multiple sector CSVs) or extract a light curve via **Download TESS TPF** -> **Send to Main**.
+2. **Clean Outliers:** Drag a box around bad points and press **`Ctrl + Delete`** (or **`Shift + Delete`** for bad time intervals).
+3. **Normalize / Detrend:** Drag a **Red box** across a clean segment, click **Normalize** (or press **`Shift + S`** with an appropriate **Spline Lambda** and click **Yes** after checking **Test**).
+4. **Select Analysis Windows:**
+   * **Left-Click + Drag** (Red box) across a clean interval for frequency analysis.
+   * **`Ctrl` + Left-Click + Drag** (Blue/Gold-Orange box) across the full interval you want to phase-fold.
+   * Press **`Enter`**.
+5. **Extract Pulsations:** Click **LS Periodogram**. **Left-Click** the strongest pulsation peak, then **`Shift` + Left-Click** additional significant peaks. Verify that `ax_ro_res` (`LC - Puls.`) shows clean eclipses without pulsation ripples.
+6. **Build & Inspect Phase Curve:** Switch to the **Phase Curve** tab and click **Build Phase Curve**. Use **Double Period** if primary/secondary eclipses are stacked, then click **View Phase Curve**, **View Pure Transit LC**, and **View Pure Puls LC** to inspect your separated signals.
+7. **Export:** Return to **File** and click **Save LC (.csv)**.
+
+---
+
+## 8. CSV File Format & Troubleshooting
+
+### Input / Output `.csv` Format
+ILIA reads and writes comma-separated files with `#` header comments and three required columns:
+```csv
+# TESS TIC ID= 25155310
+# Sectors= 1, 2
+t,f,f_err
+1325.2961,1.00012,0.00045
+...
+```
+
+### Troubleshooting
+* **Warning: `"No active selection box! Select a box first."`** — Drag a selection box on the top Main Light Curve before pressing keyboard shortcuts (`Enter`, `Delete`, `Ctrl+Delete`) or clicking **Normalize** / **LS Periodogram**.
+* **Warning: `"Please select a part of a main lightcurve and press ENETR..."`** — After dragging your Red/Gold-Orange boxes on the Main Light Curve, you must press **`Enter`** to populate the Row 2 subplots before running **LS Periodogram**, **`Shift+S`**, or **`Shift+L`**.
+* **`Rebuild` uses old Period or Epoch:** After typing a new value into **Transit Period:** or **Epoch:**, press **`Enter`** inside that text box before clicking **Rebuild**.
+* **`Test` preview window doesn't show or hides behind main window:** Check your taskbar/window list if you previously minimized a `Figure 3` preview window.

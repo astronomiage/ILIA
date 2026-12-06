@@ -1,0 +1,999 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1298</width>
+    <height>978</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,0">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>1</number>
+    </property>
+    <property name="topMargin">
+     <number>1</number>
+    </property>
+    <property name="rightMargin">
+     <number>1</number>
+    </property>
+    <property name="bottomMargin">
+     <number>1</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="frameCommands">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>230</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>Calibri</family>
+        <pointsize>11</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+      <property name="lineWidth">
+       <number>1</number>
+      </property>
+      <widget class="QTabWidget" name="tabWidget">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>10</y>
+         <width>225</width>
+         <height>831</height>
+        </rect>
+       </property>
+       <property name="tabPosition">
+        <enum>QTabWidget::TabPosition::North</enum>
+       </property>
+       <property name="currentIndex">
+        <number>0</number>
+       </property>
+       <property name="documentMode">
+        <bool>true</bool>
+       </property>
+       <property name="tabsClosable">
+        <bool>false</bool>
+       </property>
+       <property name="tabBarAutoHide">
+        <bool>true</bool>
+       </property>
+       <widget class="QWidget" name="File">
+        <attribute name="title">
+         <string>File</string>
+        </attribute>
+        <widget class="QGroupBox" name="gbFileCommands">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>110</y>
+           <width>220</width>
+           <height>201</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Calibri</family>
+           <pointsize>11</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="title">
+          <string>File Commands</string>
+         </property>
+         <property name="flat">
+          <bool>false</bool>
+         </property>
+         <property name="checkable">
+          <bool>false</bool>
+         </property>
+         <widget class="QPushButton" name="bttnRedrawMainLC">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>80</y>
+            <width>200</width>
+            <height>30</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="toolTip">
+           <string extracomment="Open TIC Lightcurve (.csv)"/>
+          </property>
+          <property name="autoFillBackground">
+           <bool>true</bool>
+          </property>
+          <property name="text">
+           <string>Redraw Main LC</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnOpenTIC_LC">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>20</y>
+            <width>200</width>
+            <height>30</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="toolTip">
+           <string extracomment="Open TIC Lightcurve (.csv)"/>
+          </property>
+          <property name="autoFillBackground">
+           <bool>true</bool>
+          </property>
+          <property name="text">
+           <string>Open TIC LC (.csv)</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnReloadTIC_LC">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>50</y>
+            <width>200</width>
+            <height>30</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="toolTip">
+           <string extracomment="Open TIC Lightcurve (.csv)"/>
+          </property>
+          <property name="autoFillBackground">
+           <bool>true</bool>
+          </property>
+          <property name="text">
+           <string>Reload TIC LC</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnSaveLC">
+          <property name="geometry">
+           <rect>
+            <x>12</x>
+            <y>110</y>
+            <width>200</width>
+            <height>30</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>Save LC (.csv)</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnLoadTPF">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>160</y>
+            <width>200</width>
+            <height>30</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>Download TESS TPF</string>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QGroupBox" name="gbParameters_2">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>0</y>
+           <width>220</width>
+           <height>101</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Calibri</family>
+           <pointsize>11</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="title">
+          <string>Parameters</string>
+         </property>
+         <widget class="QLabel" name="label_6">
+          <property name="geometry">
+           <rect>
+            <x>38</x>
+            <y>30</y>
+            <width>61</width>
+            <height>20</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::RightToLeft</enum>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <property name="text">
+           <string>Sectors:</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
+         </widget>
+         <widget class="QLineEdit" name="lineSectors">
+          <property name="geometry">
+           <rect>
+            <x>104</x>
+            <y>26</y>
+            <width>110</width>
+            <height>26</height>
+           </rect>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_7">
+          <property name="geometry">
+           <rect>
+            <x>8</x>
+            <y>60</y>
+            <width>91</width>
+            <height>20</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::RightToLeft</enum>
+          </property>
+          <property name="text">
+           <string>Star TESS TIC:</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
+         </widget>
+         <widget class="QLineEdit" name="lineTIC_Number">
+          <property name="geometry">
+           <rect>
+            <x>104</x>
+            <y>56</y>
+            <width>110</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+         </widget>
+        </widget>
+       </widget>
+       <widget class="QWidget" name="LC">
+        <attribute name="title">
+         <string>Proc.</string>
+        </attribute>
+        <widget class="QGroupBox" name="gbPreprocessing">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>8</y>
+           <width>220</width>
+           <height>151</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Calibri</family>
+           <pointsize>11</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="title">
+          <string>Preprocessing LC Selected</string>
+         </property>
+         <widget class="QPushButton" name="bttnRescale">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>20</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>Rescale</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnNormalize">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>50</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>Normalize</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnPeriodogram">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>80</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>LS Periodogram</string>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QGroupBox" name="gbParameters">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>170</y>
+           <width>220</width>
+           <height>131</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Calibri</family>
+           <pointsize>11</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="title">
+          <string>Parameters</string>
+         </property>
+         <widget class="QLabel" name="label_3">
+          <property name="geometry">
+           <rect>
+            <x>4</x>
+            <y>56</y>
+            <width>100</width>
+            <height>16</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::RightToLeft</enum>
+          </property>
+          <property name="text">
+           <string>Spline Lambda:</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_4">
+          <property name="geometry">
+           <rect>
+            <x>4</x>
+            <y>86</y>
+            <width>100</width>
+            <height>16</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::RightToLeft</enum>
+          </property>
+          <property name="text">
+           <string>Scaling Factor:</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_5">
+          <property name="geometry">
+           <rect>
+            <x>4</x>
+            <y>26</y>
+            <width>100</width>
+            <height>16</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::RightToLeft</enum>
+          </property>
+          <property name="text">
+           <string>Average Magn.:</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
+         </widget>
+         <widget class="QLineEdit" name="lineAverMag">
+          <property name="geometry">
+           <rect>
+            <x>107</x>
+            <y>22</y>
+            <width>110</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>0.00</string>
+          </property>
+         </widget>
+         <widget class="QLineEdit" name="lineSplineLambda">
+          <property name="geometry">
+           <rect>
+            <x>107</x>
+            <y>52</y>
+            <width>110</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>10</string>
+          </property>
+         </widget>
+         <widget class="QLineEdit" name="lineScaleFactor">
+          <property name="geometry">
+           <rect>
+            <x>107</x>
+            <y>82</y>
+            <width>110</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>1.0</string>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QGroupBox" name="groupBox">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>310</y>
+           <width>220</width>
+           <height>301</height>
+          </rect>
+         </property>
+         <property name="title">
+          <string>Statistics</string>
+         </property>
+         <widget class="QListView" name="lvFreqStats">
+          <property name="geometry">
+           <rect>
+            <x>5</x>
+            <y>136</y>
+            <width>210</width>
+            <height>161</height>
+           </rect>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+          </property>
+         </widget>
+         <widget class="QListView" name="lvGenStats">
+          <property name="geometry">
+           <rect>
+            <x>5</x>
+            <y>20</y>
+            <width>210</width>
+            <height>115</height>
+           </rect>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+          </property>
+         </widget>
+        </widget>
+       </widget>
+       <widget class="QWidget" name="tab">
+        <attribute name="title">
+         <string>Phase Curve</string>
+        </attribute>
+        <widget class="QGroupBox" name="gbPreprocessing_2">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>8</y>
+           <width>220</width>
+           <height>210</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <family>Calibri</family>
+           <pointsize>11</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="title">
+          <string>Transit Analysis</string>
+         </property>
+         <widget class="QPushButton" name="bttnBuildPC">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>20</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>Build Phase Curve</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnRebuildPC">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>171</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>Rebuild</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnDoublePeriod">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>50</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="text">
+           <string>Double Period</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnHalfPeriod">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>80</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="text">
+           <string>Half Period</string>
+          </property>
+         </widget>
+         <widget class="QLineEdit" name="lineNewEpoch">
+          <property name="geometry">
+           <rect>
+            <x>109</x>
+            <y>141</y>
+            <width>100</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+         <widget class="QLineEdit" name="lineNewPeriod">
+          <property name="geometry">
+           <rect>
+            <x>109</x>
+            <y>111</y>
+            <width>100</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_8">
+          <property name="geometry">
+           <rect>
+            <x>6</x>
+            <y>145</y>
+            <width>100</width>
+            <height>16</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::RightToLeft</enum>
+          </property>
+          <property name="text">
+           <string>Epoch:</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label_9">
+          <property name="geometry">
+           <rect>
+            <x>6</x>
+            <y>115</y>
+            <width>100</width>
+            <height>16</height>
+           </rect>
+          </property>
+          <property name="font">
+           <font>
+            <family>Calibri</family>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::RightToLeft</enum>
+          </property>
+          <property name="text">
+           <string>Transit Period:</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QGroupBox" name="groupBox_2">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>224</y>
+           <width>220</width>
+           <height>181</height>
+          </rect>
+         </property>
+         <property name="title">
+          <string>Transit Statistics</string>
+         </property>
+         <widget class="QTableView" name="tvTransStat">
+          <property name="geometry">
+           <rect>
+            <x>9</x>
+            <y>20</y>
+            <width>200</width>
+            <height>151</height>
+           </rect>
+          </property>
+         </widget>
+        </widget>
+        <widget class="QGroupBox" name="groupBox_3">
+         <property name="geometry">
+          <rect>
+           <x>5</x>
+           <y>410</y>
+           <width>220</width>
+           <height>141</height>
+          </rect>
+         </property>
+         <property name="title">
+          <string>View Plots</string>
+         </property>
+         <widget class="QPushButton" name="bttnViewPC">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>20</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>View Phase Curve</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnViewLC">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>50</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>View Transit+Puls LC</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnViewPureLC">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>80</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>View Pure Transit LC</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="bttnViewPurePuls">
+          <property name="geometry">
+           <rect>
+            <x>10</x>
+            <y>110</y>
+            <width>200</width>
+            <height>26</height>
+           </rect>
+          </property>
+          <property name="text">
+           <string>View Pure Puls LC</string>
+          </property>
+         </widget>
+        </widget>
+       </widget>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="frameGraphics">
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1298</width>
+     <height>33</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionOpen_TIC_LC_csv"/>
+    <addaction name="actionReload_TIC_LC"/>
+    <addaction name="actionRedraw_Main_LC"/>
+    <addaction name="actionSave_LC_csv"/>
+    <addaction name="actionDownload_TESS_TPF"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+    <addaction name="separator"/>
+   </widget>
+   <widget class="QMenu" name="menuPreprocessing">
+    <property name="title">
+     <string>Preprocessing</string>
+    </property>
+    <addaction name="actionRescale"/>
+    <addaction name="actionNormalize"/>
+    <addaction name="actionLomb_Scargle_Periodogram"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="actionHelp"/>
+    <addaction name="actionAbout"/>
+   </widget>
+   <widget class="QMenu" name="menuPhase_Curve">
+    <property name="title">
+     <string>Phase Curve</string>
+    </property>
+    <addaction name="actionBuild_Phase_Curve"/>
+    <addaction name="actionRebuild_PC"/>
+    <addaction name="actionDouble_Period"/>
+    <addaction name="actionHalf_Period"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuPreprocessing"/>
+   <addaction name="menuPhase_Curve"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionOpen_TIC_LC_csv">
+   <property name="text">
+    <string>Open TIC LC (.csv)</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>Exit</string>
+   </property>
+  </action>
+  <action name="actionReload_TIC_LC">
+   <property name="text">
+    <string>Reload TIC LC</string>
+   </property>
+  </action>
+  <action name="actionRedraw_Main_LC">
+   <property name="text">
+    <string>Redraw Main LC</string>
+   </property>
+  </action>
+  <action name="actionSave_LC_csv">
+   <property name="text">
+    <string>Save LC (.csv)</string>
+   </property>
+  </action>
+  <action name="actionHelp">
+   <property name="text">
+    <string>Help</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>About</string>
+   </property>
+  </action>
+  <action name="actionRescale">
+   <property name="text">
+    <string>Rescale</string>
+   </property>
+  </action>
+  <action name="actionNormalize">
+   <property name="text">
+    <string>Normalize</string>
+   </property>
+  </action>
+  <action name="actionLomb_Scargle_Periodogram">
+   <property name="text">
+    <string>Lomb-Scargle Periodogram</string>
+   </property>
+  </action>
+  <action name="actionBuild_Phase_Curve">
+   <property name="text">
+    <string>Build PC</string>
+   </property>
+  </action>
+  <action name="actionRebuild_PC">
+   <property name="text">
+    <string>Rebuild PC</string>
+   </property>
+  </action>
+  <action name="actionDouble_Period">
+   <property name="text">
+    <string>Double Period</string>
+   </property>
+  </action>
+  <action name="actionHalf_Period">
+   <property name="text">
+    <string>Half Period</string>
+   </property>
+  </action>
+  <action name="actionDownload_TESS_TPF">
+   <property name="text">
+    <string>Download TESS TPF</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
