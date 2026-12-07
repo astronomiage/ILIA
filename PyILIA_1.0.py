@@ -434,6 +434,7 @@ class MainDashboard(QMainWindow):
                 self.sf = self.sf[:0]
                 self.Q = self.ls.model_parameters(xx)
                 self.freq_stats.clear()
+
             elif mode == 'shift':
                 self.sf.append(xx)
                 nyfit = np.asarray(self.ls.model(self.pmt, xx))
@@ -984,7 +985,7 @@ class MainDashboard(QMainWindow):
         self.ax_ls_per.axhline(y=self.conf_lev, color='r', linestyle='dashed')
         self.ax_ls_per.set_xlabel('frequency')
         self.ax_ls_per.set_ylabel('power')
-        self.ax_ls_per.set_xlim([0, max_f])   
+        self.ax_ls_per.set_xlim([0, np.max(self.f_list)])   
         
         self.canvas_wid.draw_idle()
 
@@ -1594,9 +1595,6 @@ class MainDashboard(QMainWindow):
         self.lc_win.showMaximized()
 
     def view_pure_puls(self):
-
-        #self.spl = make_smoothing_spline(self.zmt, self.prf-self.zmf, lam=1e-6)
-        #self.fspl = self.spl(self.zmt)
         
         t_clean = np.asarray(self.zmt, dtype=float)
         f_clean = np.asarray(self.zmf, dtype=float)
@@ -1629,7 +1627,12 @@ class MainDashboard(QMainWindow):
             np.asarray(self.mf_err, dtype=float).copy()
             if getattr(self, "mf_err", None) is not None else np.zeros_like(self.puls_flux)
         )        
-    
+        
+        self.fyfit = np.full(len(self.puls_time), 1., dtype=float)
+        for freq in self.sf:
+            self.fyfit += self.ls.model(self.puls_time, freq)-1.
+        #fyfit = self.ls.model(self.puls_time, self.sf)
+
         self.lc_win = QDialog(self)
         self.lc_win.setWindowTitle("ILIA - Light Curve View")
         layout = QVBoxLayout(self.lc_win)
@@ -1640,19 +1643,28 @@ class MainDashboard(QMainWindow):
         layout.addWidget(self.toolbar3)
         layout.addWidget(self.canvas3)
 
-        gs = self.fig3.add_gridspec(1, 1)
+        gs = self.fig3.add_gridspec(2, 1)
         self.ax = self.fig3.add_subplot(gs[0, :])
+        self.axr = self.fig3.add_subplot(gs[1, :])
 
-        self.ax.set_xlabel('Time (BJD-2457000), [d]')
+        self.axr.set_xlabel('Time (BJD-2457000), [d]')
         if self.AverMag == 0:
-            self.ax.plot(self.puls_time, self.puls_flux, 'k.', markersize=3)
-            #self.ax.plot(self.zmt, self.fspl, 'r-', linewidth=1, label='Spline fit')        
+            self.ax.plot(self.puls_time, self.puls_flux, 'k-', markersize=3, label='Pulse LC')
+            self.ax.plot(self.puls_time, self.fyfit, 'r-', linewidth=1.5, label='LS Pulse fit')
             self.ax.set_ylabel('Norm. Flux')
+
+            self.axr.plot(self.puls_time, self.puls_flux-self.fyfit, 'k-', markersize=3)
+            self.axr.set_ylabel('Norm. Flux Residuals')
+
         else:
-            self.ax.plot(self.puls_time, self.AverMag-2.5*np.log10(self.puls_flux), 'k.', markersize=3, label='TESS data')
-            #self.ax.plot(self.zmt, self.AverMag - 2.5 * np.log10(self.fspl), 'r-', label='Spline fit')
+            self.ax.plot(self.puls_time, self.AverMag-2.5*np.log10(self.puls_flux), 'k.', markersize=3, label='Pulse LC')
+            self.ax.plot(self.pmt, self.AverMag - 2.5 * np.log10(self.yfit), 'r-', linewidth=1.5, label='LS Pulse fit')
             self.ax.set_ylabel('Brightness in mag.')
             self.ax.invert_yaxis()
+            
+            self.axr.plot(self.puls_time, self.AverMag-2.5*np.log10(self.puls_flux-self.fyfit), 'k-', markersize=3)
+            self.axr.set_ylabel('Brightness in mag. Residuals')
+
         self.ax.legend()
         #self.ax.set_ylim(0.95, 1.01)
         self.ax.yaxis.set_major_formatter(tck.FormatStrFormatter('%6.3f')) 
